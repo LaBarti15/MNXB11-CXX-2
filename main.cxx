@@ -9,6 +9,23 @@
 using namespace homework;
 
 int main() { 
-  
+    //initializing values used for testing
+
+    int a = 1;
+    int b = 2;
+    int c = 3; 
+
+    // testing 1.1
+
+    swap_ptr(&a, &b, &c);
+    std::cout << a << std::endl; 
+    std::cout << b << std::endl; 
+    std::cout << c << std::endl; 
+
+    //testing 1.2
+    UniqueData o{42};
+    std::cout << (o.get() == 42 )<< std::endl;
+    o.set(99);
+    std::cout << (o.get() == 99) << std::endl;
 }
 
