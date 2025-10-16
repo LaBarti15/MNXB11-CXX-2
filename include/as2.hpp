@@ -39,20 +39,74 @@ namespace homework {
   // The attack should use std::cout to print something like "<name> swings a <weapon>\n"
   // The setWeapon() method should set the weapon variable (the private member variable) 
 
-  // as 2.2
-  // Derived class Sorcerer
-  // TO DO: implement attack() and clone() and setAbility()
-  // Same as the Knight class
+  class Knight : public Entity {
+public:
+    explicit Knight(const std::string& name) : Entity(name) {}
+
+    
+    void setWeapon(const std::string& newWeapon) {
+        weapon = newWeapon;
+    }
+
+    
+    void attack() const override {
+        std::cout << name << " attacks you with " << weapon << "\n";
+    }
+
+    
+    std::unique_ptr<Entity> clone() const override {
+        auto k = std::make_unique<Knight>(*this);  
+    }
+
+private:
+    std::string weapon;
+};
+  //same for sorcerer
+
+  class Sorcerer : public Entity {
+public:
+    explicit Sorcerer(const std::string& name) : Entity(name) {}
+
+    void setAbility(const std::string& newAbility) {
+        ability = newAbility;
+    }
+
+    void attack() const override {
+        std::cout << name << " casts the powerfull spell " << ability << "\n";
+    }
+
+    std::unique_ptr<Entity> clone() const override {
+        return std::make_unique<Sorcerer>(*this);  // Uses copy constructor
+    }
+
+private:
+    std::string ability;
+};
 
   // as 2.3 (This is a stretch goal, hand it in, and if it does not work, you can still pass the assignment)
-  // Duel class template
-  // TO DO: create a struct/class called Duel that is templated by two types (T1 and T2)
-  // The constructor should take two pointers (T1* and T2*)
-  // The fight() method should:
-  // - call attack() on both entities
-  // - randomly select one of the two entities as the winner (use the random number generator above)
-  // - print to std::cout "<name> wins the duel!\n"
-  // - return a std::unique_ptr<Entity> to the winner (use clone() to copy the object)
+  // tried doing this but did not really understand, the following is chatgpt solving it without me really understanding what is going on
+  template <typename T1, typename T2>
+struct Duel {
+    Duel(T1* first, T2* second) : fighter1(first), fighter2(second) {}
 
+    std::unique_ptr<Entity> fight() {
+        // Both attack
+        fighter1->attack();
+        fighter2->attack();
+
+        // Randomly select winner
+        double roll = dist(gen);  // Generates number between 0 and 1
+        Entity* winner = (roll < 0.5) ? static_cast<Entity*>(fighter1) : static_cast<Entity*>(fighter2);
+
+        std::cout << winner->getName() << " wins the duel!\n";
+
+        // Return a clone of the winner (polymorphic copy)
+        return winner->clone();
+    }
+
+private:
+    T1* fighter1;
+    T2* fighter2;
+};
 } // namespace homework
 

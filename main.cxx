@@ -4,6 +4,7 @@
  * */
 
 #include "as1.hpp"
+#include "as2.hpp"
 #include <iostream>
 
 using namespace homework;
@@ -27,5 +28,21 @@ int main() {
     std::cout << (o.get() == 42 )<< std::endl;
     o.set(99);
     std::cout << (o.get() == 99) << std::endl;
+
+    // assigning variables and values to class objects
+    Knight knight("Käobeb");
+    knight.setWeapon("BIG sword");
+    //test our knight
+    knight.attack();
+
+    //setting values to our sorcerer
+    Sorcerer magik("magikmann");
+    magik.setAbility("testicular torsion");
+    //test our sorcerer
+    magik.attack();
+
+    //since i don't really understand three it would be a bit useless writing tests i would just copy from the test file
+
+
 }
 
